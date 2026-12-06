@@ -2,6 +2,6 @@ jdk:
   - openjdk17
 before_install:
   - sdkmanager "cmake;3.22.1" "ndk;28.1.13356709"
-  - curl -L -o native-libs.tar.gz https://github.com/linzi08/mediasoup-android-sdk/releases/download/webrtc-m140-libmediasoup-3.5.0/native-lib.tar.gz
+  - curl -L -o native-libs.tar.gz https://github.com/linzi08/mediasoup-android-sdk/releases/download/webrtc-m140-libmediasoup-3.5.0/arm64-v8a.tar.gz
   - tar -xzf native-libs.tar.gz -C mediasoup-client/src/main/jni/
   - rm -f native-libs.tar.gz
