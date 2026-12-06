@@ -1,0 +1,16 @@
+.gradle/
+build/
+.cxx/
+local.properties
+.idea/
+*.iml
+.externalNativeBuild/
+captures/
+*.apk
+*.aab
+*.keystore
+*.jks
+key.properties
+.DS_Store
+*.log
+mediasoup-client/build

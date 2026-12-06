@@ -1,0 +1,68 @@
+plugins {
+    id 'com.android.library'
+    id 'org.jetbrains.kotlin.android'
+    id 'maven-publish'
+}
+
+android {
+    namespace 'org.mediasoup.droid'
+    compileSdk 34
+    ndkVersion '28.1.13356709'
+
+    defaultConfig {
+        minSdk 24
+        targetSdk 34
+        consumerProguardFiles "consumer-rules.pro"
+
+        ndk {
+            // 按你实际放进 src/main/jni/libs/ 的架构调整
+            abiFilters 'arm64-v8a'
+        }
+
+        externalNativeBuild {
+            cmake {
+                arguments "-DANDROID_STL=c++_shared"
+                cppFlags "-std=c++20"
+            }
+        }
+    }
+
+    externalNativeBuild {
+        cmake {
+            path "src/main/jni/CMakeLists.txt"
+            version "3.22.1"
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    kotlinOptions {
+        jvmTarget = '17'
+    }
+
+    publishing {
+        singleVariant("release") {
+            withSourcesJar()
+        }
+    }
+}
+
+dependencies {
+    implementation files('libs/libwebrtc.jar')
+}
+
+afterEvaluate {
+    publishing {
+        publications {
+            release(MavenPublication) {
+                from components.release
+                groupId = 'com.github.linzi08'
+                artifactId = 'mediasoup-android-sdk'
+                version = '1.0.0'
+            }
+        }
+    }
+}

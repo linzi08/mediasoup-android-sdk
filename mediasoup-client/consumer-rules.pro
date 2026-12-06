@@ -1,0 +1,3 @@
+-keep class org.webrtc.** { *; }
+-keep class org.mediasoup.droid.** { *; }
+-dontwarn org.webrtc.**
