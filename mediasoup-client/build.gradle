@@ -61,7 +61,7 @@ afterEvaluate {
                 from components.release
                 groupId = 'com.github.linzi08'
                 artifactId = 'mediasoup-android-sdk'
-                version = '1.0.0'
+				version = (project.version != 'unspecified') ? project.version : 'v1.0.0'
             }
         }
     }
