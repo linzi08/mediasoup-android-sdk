@@ -1,4 +1,3 @@
-cat << 'EOF' > README.md
 # mediasoup-android-sdk
 
 [English](#english) | [中文](#中文)
