@@ -56,7 +56,6 @@ target_compile_options(mediasoup_jni PRIVATE
 
 target_link_options(mediasoup_jni PRIVATE
     -Wl,--gc-sections
-    -Wl,--exclude-libs,ALL
     -Wl,--version-script=${CMAKE_CURRENT_SOURCE_DIR}/exports.map
 )
 
